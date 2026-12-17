@@ -12,3 +12,5 @@ Railway source project:
 - Migrations, `Admin user created: admin`, php-fpm / nginx / queue-worker / scheduler RUNNING. PASS
 - `/auth/login` 200 over HTTPS. PASS
 - Generated template: 0 inputs without defaults, all secrets via `${{secret()}}`. PASS
+- Template deploy test in an empty project: Panel/MariaDB/Redis SUCCESS, admin created, `/auth/login` 200 over HTTPS; test project deleted. PASS
+- Published 2026-12-18 as `pterodactyl-panel-1`.

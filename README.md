@@ -1,6 +1,6 @@
 # Pterodactyl Panel 2.0 on Railway
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/TEMPLATE_CODE)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/pterodactyl-panel-1)
 
 Self-host the [Pterodactyl](https://github.com/pterodactyl/panel) game server panel on Railway in one click.
 The Panel runs on Railway; your game servers run on your own machine with the Wings daemon.
