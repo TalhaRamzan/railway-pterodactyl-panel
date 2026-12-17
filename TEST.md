@@ -14,3 +14,4 @@ Railway source project:
 - Generated template: 0 inputs without defaults, all secrets via `${{secret()}}`. PASS
 - Template deploy test in an empty project: Panel/MariaDB/Redis SUCCESS, admin created, `/auth/login` 200 over HTTPS; test project deleted. PASS
 - Published 2026-12-18 as `pterodactyl-panel-1`.
+- Fresh-user test of the published template (2026-12-18): SUCCESS, admin created once, login 200; redeploy: "Nothing to migrate", no second admin, login 200. Test project deleted. PASS
