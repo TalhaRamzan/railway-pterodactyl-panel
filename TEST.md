@@ -19,3 +19,19 @@ Railway source project:
   over HTTPS (no mixed content); the shipped reCAPTCHA site key is accepted by Google for a `*.up.railway.app`
   origin (anchor check, no "invalid domain"); `/api/application/users` without a key -> 401 JSON; no errors in
   logs; admin created once; php-fpm, nginx, queue-worker, scheduler RUNNING. Test project deleted. PASS
+
+## 2026-12-26: fresh-user test + 1 GB (Trial) check
+
+Template `pterodactyl-panel-1`: Panel v2.0.0, MariaDB 11.8.10, Redis 8.6.8 (all digest-pinned), 3 services, zero inputs.
+- Deploy: all 3 SUCCESS in ~1 min; migrations + `Admin user created: admin` at first boot. PASS
+- URL: `/auth/login` 200 over HTTPS. PASS
+- Login: the login form has reCAPTCHA on (shipped key), so no scripted web login. Instead (MariaDB TCP proxy on the
+  test project): exactly 1 user, `admin`, root_admin=1, and `ADMIN_PASSWORD` verifies against its bcrypt hash. PASS
+- Record: location `fresh-1226` created (DB insert). PASS
+- Restart (`railway redeploy` Panel): "Nothing to migrate", still 1 user, location still there, login 200,
+  php-fpm/nginx/queue-worker/scheduler RUNNING. PASS
+- Logs: no errors (only Redis overcommit warning, MariaDB io_uring warning, one "Aborted connection" when the old
+  Panel container stopped). PASS
+- 1 GB (Trial): all 3 at 1 GB / 2 vCPU + new deployments: SUCCESS, login 200 for 4 min, no OOM/restart. PASS
+  Service count 3 (exactly Free's cap). RAM: Panel ~0.21 GB (peak 0.55 GB during redeploy), MariaDB ~0.15 GB, Redis ~0.01 GB.
+- Test project deleted. PASS
