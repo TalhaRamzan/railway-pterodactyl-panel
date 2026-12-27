@@ -35,3 +35,11 @@ Template `pterodactyl-panel-1`: Panel v2.0.0, MariaDB 11.8.10, Redis 8.6.8 (all 
 - 1 GB (Trial): all 3 at 1 GB / 2 vCPU + new deployments: SUCCESS, login 200 for 4 min, no OOM/restart. PASS
   Service count 3 (exactly Free's cap). RAM: Panel ~0.21 GB (peak 0.55 GB during redeploy), MariaDB ~0.15 GB, Redis ~0.01 GB.
 - Test project deleted. PASS
+
+## 2026-12-28: full re-test at 1 GB (Trial)
+
+- Fresh deploy from `pterodactyl-panel-1`: all 3 SUCCESS. Then all at 1 GB / 2 vCPU + new deployments: SUCCESS.
+- `/auth/login` 200. Via a MariaDB TCP proxy: exactly 1 user `admin`, root_admin=1, `ADMIN_PASSWORD` verifies against
+  the stored hash (PHP password_verify). Location `retest-1228` created. PASS
+- Redeploy Panel: login 200, still 1 user, location still there, no error lines in Panel logs. PASS
+- Test project deleted.
